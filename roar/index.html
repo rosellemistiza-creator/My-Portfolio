@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roselle Boitizon Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif}
+html{scroll-behavior:smooth}
+body{
+  background:linear-gradient(135deg,#0f172a,#1e1b4b,#0ea5e9);
+  color:#fff;
+  overflow-x:hidden;
+}
+
+header{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:20px 50px;
+  background:rgba(2,6,23,0.8);
+  backdrop-filter:blur(10px);
+  position:fixed;width:100%;top:0;z-index:1000
+}
+nav a{margin-left:20px;color:#fff;text-decoration:none;cursor:pointer}
+nav a:hover{color:#f472b6}
+
+section{padding:110px 50px 60px}
+
+.hero{display:flex;justify-content:space-between;align-items:center;gap:40px}
+.hero-text{max-width:55%}
+.hero-text h1{font-size:50px}
+.highlight{color:#f472b6}
+
+.typing{border-right:3px solid #38bdf8;white-space:nowrap;overflow:hidden;width:0;animation:typing 4s steps(40,end) forwards, blink .7s infinite}
+@keyframes typing{to{width:100%}}
+@keyframes blink{50%{border-color:transparent}}
+
+.hero img{
+  width:280px;border-radius:20px;
+  animation:float 3s ease-in-out infinite;
+  box-shadow:0 20px 40px rgba(0,0,0,.4)
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+
+.btn{
+  margin-top:20px;
+  padding:12px 22px;
+  background:linear-gradient(90deg,#f472b6,#38bdf8);
+  border:none;border-radius:8px;
+  cursor:pointer;color:#fff;
+  font-weight:600;
+  transition:.3s;
+}
+.btn:hover{transform:scale(1.05)}
+
+.btn-outline{
+  margin-left:10px;
+  padding:12px 22px;
+  border:2px solid #38bdf8;
+  background:transparent;
+  border-radius:8px;
+  color:#fff;
+  cursor:pointer;
+}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{
+  background:rgba(2,6,23,0.7);
+  padding:25px;border-radius:14px;
+  transition:.3s;
+  box-shadow:0 10px 25px rgba(0,0,0,.3)
+}
+.card:hover{transform:translateY(-10px) scale(1.03)}
+
+.slider{display:flex;overflow-x:auto;gap:20px;scroll-snap-type:x mandatory}
+.slider::-webkit-scrollbar{display:none}
+.slide{
+  min-width:280px;
+  background:rgba(2,6,23,0.8);
+  padding:20px;border-radius:14px;
+  scroll-snap-align:center
+}
+
+.skills-slider{
+  display:flex;
+  overflow-x:auto;
+  gap:15px;
+  padding-bottom:10px;
+}
+.skills-slider::-webkit-scrollbar{display:none}
+.skill{
+  min-width:200px;
+  background:linear-gradient(135deg,#1e1b4b,#0ea5e9);
+  padding:20px;
+  border-radius:14px;
+  text-align:center;
+  font-weight:500;
+  flex-shrink:0;
+}
+
+.reveal{opacity:0;transform:translateY(40px);transition:1s}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+footer{text-align:center;padding:20px;background:#020617}
+
+.img-row{
+  display:flex;
+  gap:15px;
+  margin-top:20px;
+}
+.img-row img{
+  width:120px;height:120px;
+  border-radius:12px;
+  object-fit:cover;
+}
+/* SKILLS SLIDER */
+.skills-wrapper{
+  position:relative;
+}
+.skills-slider{
+  display:flex;
+  overflow-x:auto;
+  gap:15px;
+  scroll-behavior:smooth;
+  padding:10px 40px;
+}
+.skills-slider::-webkit-scrollbar{display:none}
+
+.skill{
+  min-width:220px;
+  background:rgba(2,6,23,0.7);
+  padding:15px;
+  border-radius:14px;
+  text-align:center;
+  flex-shrink:0;
+  box-shadow:0 10px 25px rgba(0,0,0,.3)
+}
+.skill img{
+  width:100%;height:120px;object-fit:cover;
+  border-radius:10px;margin-bottom:10px
+}
+
+.arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  background:#f472b6;
+  border:none;
+  color:#fff;
+  padding:10px 15px;
+  cursor:pointer;
+  border-radius:50%;
+  font-size:18px;
+}
+.arrow.left{left:0}
+.arrow.right{right:0}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>Roselle Boitizon</h2>
+<nav>
+<a href="#top">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#experience">Experience</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="top" class="hero">
+<div class="hero-text">
+<h1>Hi, I'm <span class="highlight">Roselle</span> 👋</h1>
+<p class="typing">Virtual Assistant | Credit Repair Expert | Healthcare VA | Data Analyst</p>
+
+<a href="files/resume.pdf" target="_blank">
+<button class="btn">View Resume</button>
+</a>
+
+<a href="#contact">
+<button class="btn-outline">Hire Me</button>
+</a>
+</div>
+
+<img src="image/1x1_photo_clear.png" alt="Profile">
+</section>
+
+</section>
+
+<section id="contact" class="reveal">
+<h2>Contact</h2>
+<p>Email: rosellemistiza@gmail.com</p>
+<p>Phone: +63 948-728-7890</p>
+<p>Location: Philippines</p>
+</section>
+
+<section id="about" class="reveal">
+<h2>About Me</h2>
+<p>
+Executive Virtual Assistant and Customer Support Specialist with 3+ years of experience supporting US-based clients in credit repair, telecommunications, and healthcare. Skilled in CRM systems, dispute handling, data entry, and patient coordination.
+</p>
+
+<div class="img-row">
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" />
+<img src="https://images.unsplash.com/photo-1553877522-43269d4ea984" />
+<img src="https://images.unsplash.com/photo-1556761175-129418cb2dfe" />
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="reveal">
+<h2>Core Skills</h2>
+<div class="skills-wrapper">
+<button class="arrow left" onclick="scrollSkills(-300)">&#8592;</button>
+<button class="arrow right" onclick="scrollSkills(300)">&#8594;</button>
+<section id="skills" class="reveal">
+<h2>Core Skills</h2>
+
+<div class="skills-slider" id="skillSlider">
+
+<div class="skill"><img src="https://source.unsplash.com/200x120/?customer-service"/>Customer Support (Voice & Non-Voice)</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?hospital"/>Healthcare & Patient Coordination</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?virtual-assistant"/>Virtual Assistance & Admin Support</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?finance"/>Credit Repair & Dispute Handling</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?crm"/>CRM Management</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?data"/>Data Entry & Analysis</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?team"/>Team Supervision</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?security"/>HIPAA Compliance</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?email"/>Email & Chat Support</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?calendar"/>Calendar & Appointment Management</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?marketing"/>Lead Generation & Follow-ups</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?document"/>Document Preparation & Organization</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?onboarding"/>Client Onboarding</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?process"/>Process Improvement</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?project"/>Task & Project Management</div>
+<div class="skill"><img src="https://source.unsplash.com/200x120/?problem-solving"/>Problem Solving & Escalation Handling</div>
+
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<h2>Tools & Software</h2>
+<div class="cards">
+<div class="card">GoHighLevel / Zoho / Trello</div>
+<div class="card">Google Workspace / Excel</div>
+<div class="card">Canva / Adobe Pro</div>
+<div class="card">VoIP Systems</div>
+</div>
+</section>
+
+<section id="experience" class="reveal">
+<h2>Experience</h2>
+<div class="cards">
+
+<div class="card">
+<h3>Operations Manager</h3>
+<p>Managed credit repair operations, disputes, payroll, and team supervision.</p>
+<img src="https://images.unsplash.com/photo-1551836022-deb4988cc6c0" width="100%" style="border-radius:10px;margin-top:10px"/>
+</div>
+
+<div class="card">
+<h3>Customer Support</h3>
+<p>Handled telecom accounts, billing issues, and CRM documentation.</p>
+<img src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28" width="100%" style="border-radius:10px;margin-top:10px"/>
+</div>
+
+<div class="card">
+<h3>Data Encoder</h3>
+<p>High-volume data entry with accuracy and database management.</p>
+</div>
+
+<div class="card">
+<h3>Healthcare Volunteer</h3>
+<p>Assisted in patient documentation and data confidentiality.</p>
+</div>
+
+</div>
+
+
+<footer>
+<p>© 2026 Roselle Boitizon</p>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>{
+const reveals=document.querySelectorAll('.reveal');
+reveals.forEach(el=>{
+const windowHeight=window.innerHeight;
+const elementTop=el.getBoundingClientRect().top;
+if(elementTop<windowHeight-100){el.classList.add('active');}
+});
+});
+</script>
+
+</body>
+</html>
